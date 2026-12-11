@@ -11,8 +11,19 @@
             <ColumnDefinition Width="250" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <ListBox Grid.Column="0">
-        </ListBox>
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <ListBox Grid.Row="0">
+            </ListBox>
+            <StackPanel Grid.Row="1" Orientation="Horizontal">
+                <Button Content="Add" />
+                <Button Content="Remove" />
+                <Button Content="Options" />
+            </StackPanel>
+        </Grid>
         <StackPanel Grid.Column="1">
             <TextBlock Text="Question:" />
             <TextBox/>
