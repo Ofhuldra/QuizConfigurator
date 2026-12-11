@@ -13,6 +13,15 @@
         </Grid.ColumnDefinitions>
         <ListBox Grid.Column="0">
         </ListBox>
-        <StackPanel Grid.Column="1" />
+        <StackPanel Grid.Column="1">
+            <TextBlock Text="Question:" />
+            <TextBox/>
+            <TextBlock Text="Correct answer:" />
+            <TextBox/>
+            <TextBlock Text="Incorrect answers:" />
+            <TextBox />
+            <TextBox />
+            <TextBox />
+        </StackPanel>
     </Grid>
 </UserControl>
