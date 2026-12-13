@@ -7,6 +7,12 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-            
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock  Grid.Row="0" Text="Question 1 of 5" />
+        <TextBlock  Grid.Row="1" Text=" Hur många kort är det i en standard taro kortlek? " />
     </Grid>
 </UserControl>
