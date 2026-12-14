@@ -5,8 +5,17 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:QuizConfigurator"
         mc:Ignorable="d"
-        Title="CreateNewPackDialog" Height="450" Width="800">
+        Title="CreateNewPackDialog" Height="300" Width="250">
     <Grid>
-        
+        <StackPanel>
+            <TextBlock Text="Name:"/>
+            <TextBox />
+            <TextBlock Text="Difficulty: "/>
+            <ComboBox />
+            <TextBlock Text="Time limit:"/>
+            <Slider />
+            <Button Content="Create" />
+            <Button Content="Cancel" />
+        </StackPanel>
     </Grid>
 </Window>
