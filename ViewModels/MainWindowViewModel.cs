@@ -17,9 +17,10 @@ namespace QuizConfigurator.ViewModels
             {
                 _activePack = value;
                 RaisePropertyChanged();
-
             }
         }
+
+        public Difficulty[] Difficulties { get; } = Enum.GetValues<Difficulty>();
         private Question? _selectedQuestion;
         public Question? SelectedQuestion
         {
@@ -33,10 +34,6 @@ namespace QuizConfigurator.ViewModels
         public RelayCommand AddQuestionCommand { get; }
         public RelayCommand RemoveQuestionCommand { get; }
         public RelayCommand OpenPackOptionsCommand { get; }
-
-
-
-
         public MainWindowViewModel()
         {
             AddQuestionCommand = new RelayCommand(AddQuestion);
@@ -62,7 +59,9 @@ namespace QuizConfigurator.ViewModels
         {
             var dialog = new PackOptionsDialog
             {
-                DataContext = this, Owner = Application.Current.MainWindow };
+                DataContext = this, Owner = Application.Current.MainWindow
+
+            };
             dialog.ShowDialog();
         }
         
