@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using QuizConfigurator.Models;
+using System.Windows;
 
 namespace QuizConfigurator.ViewModels
 {
@@ -31,12 +32,16 @@ namespace QuizConfigurator.ViewModels
         }
         public RelayCommand AddQuestionCommand { get; }
         public RelayCommand RemoveQuestionCommand { get; }
+        public RelayCommand OpenPackOptionsCommand { get; }
+
+
 
 
         public MainWindowViewModel()
         {
             AddQuestionCommand = new RelayCommand(AddQuestion);
             RemoveQuestionCommand = new RelayCommand(RemoveQuestion);
+            OpenPackOptionsCommand = new RelayCommand(OpenPackOptions);
         }
 
         private void AddQuestion(object? parameter)
@@ -52,5 +57,14 @@ namespace QuizConfigurator.ViewModels
                 return;
             ActivePack.Questions.Remove(SelectedQuestion);
         }
+
+        private void OpenPackOptions(object? parameter)
+        {
+            var dialog = new PackOptionsDialog
+            {
+                DataContext = this, Owner = Application.Current.MainWindow };
+            dialog.ShowDialog();
+        }
+        
     }
 }

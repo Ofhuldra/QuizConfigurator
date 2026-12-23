@@ -23,7 +23,7 @@
             <StackPanel Grid.Row="1" Orientation="Horizontal">
                 <Button Content="Add" Command="{Binding AddQuestionCommand}" />
                 <Button Content="Remove" Command="{Binding RemoveQuestionCommand}" />
-                <Button Content="Options" />
+                <Button Content="Options" Command="{Binding OpenPackOptionsCommand}" />
             </StackPanel>
         </Grid>
         <StackPanel Grid.Column="1">
