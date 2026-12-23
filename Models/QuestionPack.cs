@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 
 namespace QuizConfigurator.Models
@@ -10,7 +10,7 @@ namespace QuizConfigurator.Models
         public string Name { get; set; } = string.Empty;
         public Difficulty Difficulty { get; set; } = Difficulty.Medium;
         public int TimeLimitInSeconds { get; set; } = 30;
-        public List<Question> Questions { get; set; } = new List<Question>();
+        public ObservableCollection<Question> Questions { get; set; } = new ObservableCollection<Question>();
 
     }
 }

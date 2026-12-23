@@ -19,7 +19,17 @@ namespace QuizConfigurator.ViewModels
 
             }
         }
+        private ???_selectedQuestion;
+        public  ??? SelectedQuestion
+        {
+            get
+                set
+                {
+                    ??? = value;
+                    RaisePropertyChanged();
+                }
 
 
+        }
     }
 }

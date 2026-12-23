@@ -16,7 +16,9 @@
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <ListBox Grid.Row="0">
+            <ListBox Grid.Row="0"
+                    ItemsSource="{Binding ActivePack.Questions}"
+                    DisplayMemberPath="Query" SelectedItem="{Binding SelectedQuestion}">
             </ListBox>
             <StackPanel Grid.Row="1" Orientation="Horizontal">
                 <Button Content="Add" />
