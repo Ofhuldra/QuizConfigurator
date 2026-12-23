@@ -12,9 +12,9 @@
             <MenuItem Header="E_xit" InputGestureText="Alt+F4"/>
         </MenuItem>
         <MenuItem Header="_Edit">
-            <MenuItem Header="_Add Question"/>
-            <MenuItem Header="_Remove Question"/>
-            <MenuItem Header="Pack _Options" InputGestureText="Ctrl+O"/>
+            <MenuItem Header="_Add Question" Command="{Binding AddQuestionCommand}" />
+            <MenuItem Header="_Remove Question" Command="{Binding RemoveQuestionCommand}" />
+            <MenuItem Header="Pack _Options" Command="{Binding OpenPackOptionsCommand}" InputGestureText="Ctrl+O"/>
         </MenuItem>
         <MenuItem Header="_View">
             <MenuItem Header="_Play"/>
