@@ -28,13 +28,13 @@
         </Grid>
         <StackPanel Grid.Column="1">
             <TextBlock Text="Question:" />
-            <TextBox/>
+            <TextBox Text="{Binding SelectedQuestion.Query, UpdateSourceTrigger=PropertyChanged}" />
             <TextBlock Text="Correct answer:" />
-            <TextBox/>
+            <TextBox Text="{Binding SelectedQuestion.CorrectAnswer, UpdateSourceTrigger=PropertyChanged}" />
             <TextBlock Text="Incorrect answers:" />
-            <TextBox />
-            <TextBox />
-            <TextBox />
+            <TextBox Text="{Binding SelectedQuestion.IncorrectAnswers[0], UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox Text="{Binding SelectedQuestion.IncorrectAnswers[1], UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox Text="{Binding SelectedQuestion.IncorrectAnswers[2], UpdateSourceTrigger=PropertyChanged}" />
         </StackPanel>
     </Grid>
 </UserControl>
