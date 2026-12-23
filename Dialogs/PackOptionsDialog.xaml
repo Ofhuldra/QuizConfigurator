@@ -14,8 +14,8 @@
             <ComboBox ItemsSource="{Binding Difficulties}" SelectedItem="{Binding ActivePack.Difficulty}" />
             <TextBlock Text="{Binding ActivePack.TimeLimitInSeconds,StringFormat='Time limit:{0} s'}" />
             <Slider Minimum="5" Maximum="120" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding ActivePack.TimeLimitInSeconds}" />
-            <Button Content="OK" />
-            <Button Content="Cancel" />
+            <Button Content="OK" IsDefault="True" Click="OkButton_Click" />
+            <Button Content="Cancel" IsCancel="True" />
         </StackPanel>
     </Grid>
 </Window>
