@@ -21,8 +21,8 @@
                     DisplayMemberPath="Query" SelectedItem="{Binding SelectedQuestion}">
             </ListBox>
             <StackPanel Grid.Row="1" Orientation="Horizontal">
-                <Button Content="Add" />
-                <Button Content="Remove" />
+                <Button Content="Add" Command="{Binding AddQuestionCommand}" />
+                <Button Content="Remove" Command="{Binding RemoveQuestionCommand}" />
                 <Button Content="Options" />
             </StackPanel>
         </Grid>

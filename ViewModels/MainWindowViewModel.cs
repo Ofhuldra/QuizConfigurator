@@ -19,17 +19,38 @@ namespace QuizConfigurator.ViewModels
 
             }
         }
-        private ???_selectedQuestion;
-        public  ??? SelectedQuestion
+        private Question? _selectedQuestion;
+        public Question? SelectedQuestion
         {
-            get
-                set
-                {
-                    ??? = value;
-                    RaisePropertyChanged();
-                }
+            get => _selectedQuestion;
+            set
+            {
+                _selectedQuestion= value;
+                RaisePropertyChanged();
+            }
+        }
+        public RelayCommand AddQuestionCommand { get; }
+        public RelayCommand RemoveQuestionCommand { get; }
 
 
+        public MainWindowViewModel()
+        {
+            AddQuestionCommand = new RelayCommand(AddQuestion);
+            RemoveQuestionCommand = new RelayCommand(RemoveQuestion);
+        }
+
+        private void AddQuestion(object? parameter)
+        {
+            var question = new Question { Query = "New Question" };
+            ActivePack.Questions.Add(question);
+            SelectedQuestion = question;
+        }
+
+        private void RemoveQuestion(object? parameter)
+        {
+            if (SelectedQuestion is null)
+                return;
+            ActivePack.Questions.Remove(SelectedQuestion);
         }
     }
 }
