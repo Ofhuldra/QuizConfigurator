@@ -1,5 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using QuizConfigurator.Models;
 using System.Windows;
@@ -21,6 +22,9 @@ namespace QuizConfigurator.ViewModels
         }
 
         public Difficulty[] Difficulties { get; } = Enum.GetValues<Difficulty>();
+        public ObservableCollection<QuestionPack> Packs { get; } = new ObservableCollection<QuestionPack>();
+        
+        public QuestionPack? NewPack { get; set; }
         private Question? _selectedQuestion;
         public Question? SelectedQuestion
         {
@@ -36,6 +40,7 @@ namespace QuizConfigurator.ViewModels
         public RelayCommand OpenPackOptionsCommand { get; }
         public MainWindowViewModel()
         {
+            Packs.Add(ActivePack);
             AddQuestionCommand = new RelayCommand(AddQuestion);
             RemoveQuestionCommand = new RelayCommand(RemoveQuestion);
             OpenPackOptionsCommand = new RelayCommand(OpenPackOptions);
