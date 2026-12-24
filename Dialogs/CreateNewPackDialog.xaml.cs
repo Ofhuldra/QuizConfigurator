@@ -21,5 +21,9 @@ namespace QuizConfigurator
         {
             InitializeComponent();
         }
+        private void CreateButton_Click(object sender, RoutedEventArgs e)
+        {
+            DialogResult = true;
+        }
     }
 }

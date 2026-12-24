@@ -9,13 +9,13 @@
     <Grid>
         <StackPanel>
             <TextBlock Text="Name:"/>
-            <TextBox />
+            <TextBox Text="{Binding NewPack.Name, UpdateSourceTrigger=PropertyChanged}" />
             <TextBlock Text="Difficulty: "/>
-            <ComboBox />
-            <TextBlock Text="Time limit:"/>
-            <Slider />
-            <Button Content="Create" />
-            <Button Content="Cancel" />
+            <ComboBox ItemsSource="{Binding Difficulties}" SelectedItem="{Binding NewPack.Difficulty}" />
+            <TextBlock Text="{Binding NewPack.TimeLimitInSeconds, StringFormat='Time Limit: {0} s'}"/>
+            <Slider Minimum="5" Maximum="120" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding NewPack.TimeLimitInSeconds}" />
+            <Button Content="Create" IsDefault="True" Click="CreateButton_Click" />
+            <Button Content="Cancel" IsCancel="True" />
         </StackPanel>
     </Grid>
 </Window>
