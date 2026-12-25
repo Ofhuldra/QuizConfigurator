@@ -39,6 +39,7 @@ namespace QuizConfigurator.ViewModels
         public RelayCommand RemoveQuestionCommand { get; }
         public RelayCommand OpenPackOptionsCommand { get; }
         public RelayCommand NewPackCommand { get; }
+        public RelayCommand DeletePackCommand { get; }
 
 
         public MainWindowViewModel()
@@ -48,6 +49,7 @@ namespace QuizConfigurator.ViewModels
             RemoveQuestionCommand = new RelayCommand(RemoveQuestion);
             OpenPackOptionsCommand = new RelayCommand(OpenPackOptions);
             NewPackCommand = new RelayCommand(CreateNewPack);
+            DeletePackCommand = new RelayCommand(DeletePack);
         }
 
         private void AddQuestion(object? parameter)
@@ -83,6 +85,13 @@ namespace QuizConfigurator.ViewModels
                 Packs.Add(NewPack);
                 ActivePack = NewPack;
             }
+        }
+
+        private void DeletePack(object? parameter)
+        {
+            if (Packs.Count <=1)
+                return;
+            Packs.Remove(ActivePack);
         }
         
     }

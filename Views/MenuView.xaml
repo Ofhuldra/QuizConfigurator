@@ -9,6 +9,7 @@
     <Menu>
         <MenuItem Header="_File">
             <MenuItem Header="_New Question Pack" Command="{Binding NewPackCommand}" InputGestureText="Ctrl+N"/>
+            <MenuItem Header="_Delete Question Pack" Command="{Binding DeletePackCommand}" />
             <MenuItem Header="E_xit" InputGestureText="Alt+F4"/>
         </MenuItem>
         <MenuItem Header="_Edit">
