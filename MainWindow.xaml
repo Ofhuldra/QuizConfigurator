@@ -11,13 +11,17 @@
         <KeyBinding Key="O" Modifiers="Ctrl" Command="{Binding OpenPackOptionsCommand}" />
         <KeyBinding Key="N" Modifiers="Ctrl" Command="{Binding NewPackCommand}" />
     </Window.InputBindings>
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </Window.Resources>
     <Grid>
 <Grid.RowDefinitions>
     <RowDefinition Height="Auto" />
     <RowDefinition Height="*" />
 </Grid.RowDefinitions>
 <views:MenuView Grid.Row="0" />
-<views:ConfigurationView Grid.Row="1" />
+<views:ConfigurationView Grid.Row="1" Visibility="{Binding IsEditing, Converter={StaticResource BoolToVis}}" />
+<views:PlayerView Grid.Row="1" Visibility="{Binding IsPlaying, Converter={StaticResource BoolToVis}}" />
 
     </Grid>
 </Window>

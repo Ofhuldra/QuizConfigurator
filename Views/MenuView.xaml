@@ -18,8 +18,8 @@
             <MenuItem Header="Pack _Options" Command="{Binding OpenPackOptionsCommand}" InputGestureText="Ctrl+O"/>
         </MenuItem>
         <MenuItem Header="_View">
-            <MenuItem Header="_Play"/>
-            <MenuItem Header="_Edit"/>
+            <MenuItem Header="_Play" Command="{Binding ShowPlayerCommand}" />
+            <MenuItem Header="_Edit" Command="{Binding ShowEditorCommand}" />
         </MenuItem>
     </Menu>
 </UserControl>

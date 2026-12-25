@@ -1,10 +1,8 @@
-﻿using System;
+﻿using QuizConfigurator.Models;
+using System;
 using System.Collections.ObjectModel;
-using System.Security.Cryptography.X509Certificates;
 using System.Text;
-using QuizConfigurator.Models;
 using System.Windows;
-
 namespace QuizConfigurator.ViewModels
 {
     public class MainWindowViewModel : ViewModelBase
@@ -40,6 +38,8 @@ namespace QuizConfigurator.ViewModels
         public RelayCommand OpenPackOptionsCommand { get; }
         public RelayCommand NewPackCommand { get; }
         public RelayCommand DeletePackCommand { get; }
+        public RelayCommand ShowPlayerCommand { get; }
+        public RelayCommand ShowEditorCommand { get; }
 
 
         public MainWindowViewModel()
@@ -50,6 +50,10 @@ namespace QuizConfigurator.ViewModels
             OpenPackOptionsCommand = new RelayCommand(OpenPackOptions);
             NewPackCommand = new RelayCommand(CreateNewPack);
             DeletePackCommand = new RelayCommand(DeletePack);
+            ShowPlayerCommand = new RelayCommand(ShowPlayer);
+            ShowEditorCommand = new RelayCommand(ShowEditor);
+
+
         }
 
         private void AddQuestion(object? parameter)
@@ -65,6 +69,45 @@ namespace QuizConfigurator.ViewModels
                 return;
             ActivePack.Questions.Remove(SelectedQuestion);
         }
+
+        private bool _isPlaying;
+        public bool IsEditing => !IsPlaying;
+        public bool IsPlaying
+        {
+            get => _isPlaying;
+            set
+            {
+                _isPlaying = value;
+                RaisePropertyChanged();
+                RaisePropertyChanged(nameof(IsEditing));
+            }
+        }
+
+        private List<Question> _playQuestions = new List<Question>();
+        private int _currentIndex;
+        private int _score;
+
+        private Question? _currentQuestion;
+        public Question? CurrentQuestion
+        {
+                get => _currentQuestion;
+                set { _currentQuestion= value; RaisePropertyChanged(); }
+        }
+
+        private string[] _currentAnswers = new string[4];
+        public string[] CurrentAnswers
+        {
+            get => _currentAnswers;
+            set { _currentAnswers = value; RaisePropertyChanged(); }
+        }
+
+        private string _progressText = string.Empty;
+        public string ProgressText
+        {
+            get => _progressText;
+            set { _progressText = value; RaisePropertyChanged(); }
+        }
+
 
         private void OpenPackOptions(object? parameter)
         {
@@ -92,7 +135,36 @@ namespace QuizConfigurator.ViewModels
             if (Packs.Count <=1)
                 return;
             Packs.Remove(ActivePack);
+            ActivePack = Packs[0];
+        }
+
+        private void ShowPlayer(object? parameter)
+        {
+            if (ActivePack.Questions.Count == 0)
+                return;
+            _playQuestions = ActivePack.Questions.OrderBy(a => Random.Shared.Next()).ToList();
+            _currentIndex = 0;
+            _score = 0;
+            ShowQuestion();
+            IsPlaying = true;
+        }
+
+
+
+        private void ShowQuestion()
+        {
+            CurrentQuestion = _playQuestions[_currentIndex];
+            CurrentAnswers = CurrentQuestion.IncorrectAnswers
+                .Append(CurrentQuestion.CorrectAnswer)
+                .OrderBy(a => Random.Shared.Next())
+                .ToArray();
+            ProgressText = $"Question {_currentIndex + 1} of {_playQuestions.Count}";
         }
         
+        
+        private void ShowEditor(object? parameter)
+        {
+            IsPlaying = false;
+        }
     }
 }
