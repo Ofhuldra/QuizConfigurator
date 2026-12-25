@@ -1,6 +1,7 @@
 ﻿using QuizConfigurator.Models;
 using System;
 using System.Collections.ObjectModel;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Windows;
 namespace QuizConfigurator.ViewModels
@@ -40,7 +41,7 @@ namespace QuizConfigurator.ViewModels
         public RelayCommand DeletePackCommand { get; }
         public RelayCommand ShowPlayerCommand { get; }
         public RelayCommand ShowEditorCommand { get; }
-
+        public RelayCommand AnswerCommand { get; }
 
         public MainWindowViewModel()
         {
@@ -51,9 +52,8 @@ namespace QuizConfigurator.ViewModels
             NewPackCommand = new RelayCommand(CreateNewPack);
             DeletePackCommand = new RelayCommand(DeletePack);
             ShowPlayerCommand = new RelayCommand(ShowPlayer);
+            AnswerCommand = new RelayCommand(Answer);
             ShowEditorCommand = new RelayCommand(ShowEditor);
-
-
         }
 
         private void AddQuestion(object? parameter)
@@ -107,7 +107,14 @@ namespace QuizConfigurator.ViewModels
             get => _progressText;
             set { _progressText = value; RaisePropertyChanged(); }
         }
+        private bool _hasAnswered;
 
+        private string _feedbackText = string.Empty;
+        public string FeedbackText
+        {
+            get => _feedbackText;
+            set { _feedbackText = value; RaisePropertyChanged(); }
+        }
 
         private void OpenPackOptions(object? parameter)
         {
@@ -149,8 +156,6 @@ namespace QuizConfigurator.ViewModels
             IsPlaying = true;
         }
 
-
-
         private void ShowQuestion()
         {
             CurrentQuestion = _playQuestions[_currentIndex];
@@ -159,9 +164,47 @@ namespace QuizConfigurator.ViewModels
                 .OrderBy(a => Random.Shared.Next())
                 .ToArray();
             ProgressText = $"Question {_currentIndex + 1} of {_playQuestions.Count}";
+            _hasAnswered = false;
         }
-        
-        
+
+        private async void Answer(object? parameter)
+        {
+            if (CurrentQuestion is null || _hasAnswered)
+                return;
+            _hasAnswered = true;
+
+            if (parameter as string == CurrentQuestion.CorrectAnswer)
+            {
+                _score++;
+                FeedbackText = "Rätt! Yay!";
+            }
+            else
+            {
+                FeedbackText = $"Tyvärr är detta Fel! Rätt svar är: {CurrentQuestion.CorrectAnswer}"; 
+            }
+
+            await Task.Delay(2000);
+            FeedbackText = string.Empty;
+            NextQuestion();
+        }
+
+        private void NextQuestion() 
+        {
+            _currentIndex++;
+            if (_currentIndex <_playQuestions.Count)
+            {
+                ShowQuestion();
+            }
+            else 
+            {
+                CurrentQuestion = null;
+                CurrentAnswers = new string[4];
+                ProgressText = "Klart";
+                FeedbackText = $"Du fick {_score}  av {_playQuestions.Count} rätt";
+            }
+        }
+
+
         private void ShowEditor(object? parameter)
         {
             IsPlaying = false;

@@ -12,14 +12,14 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock  Grid.Row="0" Text="Question 1 of 5" />
+        <TextBlock  Grid.Row="0" Text="{Binding ProgressText}" />
         <TextBlock Grid.Row="0" Text="Time: 30" HorizontalAlignment="Right" />
-        <TextBlock  Grid.Row="1" Text="Hur många kort är det i en standard taro kortlek? " />
+        <TextBlock  Grid.Row="1" Text="{Binding CurrentQuestion.Query}" />
         <UniformGrid Grid.Row="2" Rows="2" Columns="2">
-                     <Button Content="22" />
-                     <Button Content="78" />
-                     <Button Content="56" />
-                     <Button Content="14" />
+            <Button Content="{Binding CurrentAnswers[0]}" />
+            <Button Content="{Binding CurrentAnswers[1]}" />
+            <Button Content="{Binding CurrentAnswers[2]}" />
+            <Button Content="{Binding CurrentAnswers[3]}" />
         </UniformGrid>
 
     </Grid>
