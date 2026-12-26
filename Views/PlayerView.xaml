@@ -11,16 +11,19 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <TextBlock  Grid.Row="0" Text="{Binding ProgressText}" />
-        <TextBlock Grid.Row="0" Text="Time: 30" HorizontalAlignment="Right" />
+        <TextBlock Grid.Row="0" Text="{Binding TimeLeft, StringFormat='Time: {0}'}" FontSize="24" HorizontalAlignment="Right" Margin="10" />
         <TextBlock  Grid.Row="1" Text="{Binding CurrentQuestion.Query}" />
         <UniformGrid Grid.Row="2" Rows="2" Columns="2">
-            <Button Content="{Binding CurrentAnswers[0]}" />
-            <Button Content="{Binding CurrentAnswers[1]}" />
-            <Button Content="{Binding CurrentAnswers[2]}" />
-            <Button Content="{Binding CurrentAnswers[3]}" />
+            <Button Content="{Binding CurrentAnswers[0]}" Command ="{Binding AnswerCommand}" CommandParameter="{Binding CurrentAnswers[0]}" />
+            <Button Content="{Binding CurrentAnswers[1]}" Command ="{Binding AnswerCommand}" CommandParameter="{Binding CurrentAnswers[1]}" />
+            <Button Content="{Binding CurrentAnswers[2]}" Command ="{Binding AnswerCommand}" CommandParameter="{Binding CurrentAnswers[2]}" />
+            <Button Content="{Binding CurrentAnswers[3]}" Command ="{Binding AnswerCommand}" CommandParameter="{Binding CurrentAnswers[3]}" />
         </UniformGrid>
+        <TextBlock Grid.Row="3" Text="{Binding FeedbackText}" FontSize="24" HorizontalAlignment="Center" Margin="10" />
+        
 
     </Grid>
 </UserControl>

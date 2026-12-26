@@ -1,9 +1,9 @@
 ﻿using QuizConfigurator.Models;
 using System;
 using System.Collections.ObjectModel;
-using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Windows;
+using System.Windows.Threading;
 namespace QuizConfigurator.ViewModels
 {
     public class MainWindowViewModel : ViewModelBase
@@ -54,6 +54,7 @@ namespace QuizConfigurator.ViewModels
             ShowPlayerCommand = new RelayCommand(ShowPlayer);
             AnswerCommand = new RelayCommand(Answer);
             ShowEditorCommand = new RelayCommand(ShowEditor);
+            _timer.Tick += Timer_Tick;
         }
 
         private void AddQuestion(object? parameter)
@@ -115,7 +116,15 @@ namespace QuizConfigurator.ViewModels
             get => _feedbackText;
             set { _feedbackText = value; RaisePropertyChanged(); }
         }
+        private readonly DispatcherTimer _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
 
+        private int _timeLeft;
+        public int TimeLeft
+        {
+            get => _timeLeft;
+            set { _timeLeft = value; RaisePropertyChanged(); }
+
+        }
         private void OpenPackOptions(object? parameter)
         {
             var dialog = new PackOptionsDialog
@@ -165,6 +174,8 @@ namespace QuizConfigurator.ViewModels
                 .ToArray();
             ProgressText = $"Question {_currentIndex + 1} of {_playQuestions.Count}";
             _hasAnswered = false;
+            TimeLeft = ActivePack.TimeLimitInSeconds;
+            _timer.Start();
         }
 
         private async void Answer(object? parameter)
@@ -172,6 +183,7 @@ namespace QuizConfigurator.ViewModels
             if (CurrentQuestion is null || _hasAnswered)
                 return;
             _hasAnswered = true;
+            _timer.Stop();
 
             if (parameter as string == CurrentQuestion.CorrectAnswer)
             {
@@ -183,7 +195,7 @@ namespace QuizConfigurator.ViewModels
                 FeedbackText = $"Tyvärr är detta Fel! Rätt svar är: {CurrentQuestion.CorrectAnswer}"; 
             }
 
-            await Task.Delay(2000);
+            await Task.Delay(3500);
             FeedbackText = string.Empty;
             NextQuestion();
         }
@@ -203,10 +215,16 @@ namespace QuizConfigurator.ViewModels
                 FeedbackText = $"Du fick {_score}  av {_playQuestions.Count} rätt";
             }
         }
-
+        private void Timer_Tick(object? sender,EventArgs e)
+        {
+            TimeLeft--;
+            if (TimeLeft <= 0)
+                Answer(null);
+        }
 
         private void ShowEditor(object? parameter)
         {
+            _timer.Stop();
             IsPlaying = false;
         }
     }
