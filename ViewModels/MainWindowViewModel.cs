@@ -2,6 +2,7 @@
 using System;
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Linq.Expressions;
 using System.Text;
 using System.Text.Json;
 using System.Windows;
@@ -28,6 +29,7 @@ namespace QuizConfigurator.ViewModels
 
         public QuestionPack? NewPack { get; set; }
         private Question? _selectedQuestion;
+
         public Question? SelectedQuestion
         {
             get => _selectedQuestion;
@@ -37,6 +39,7 @@ namespace QuizConfigurator.ViewModels
                 RaisePropertyChanged();
             }
         }
+
         public RelayCommand AddQuestionCommand { get; }
         public RelayCommand RemoveQuestionCommand { get; }
         public RelayCommand OpenPackOptionsCommand { get; }
@@ -78,6 +81,7 @@ namespace QuizConfigurator.ViewModels
 
         private bool _isPlaying;
         public bool IsEditing => !IsPlaying;
+
         public bool IsPlaying
         {
             get => _isPlaying;
@@ -94,42 +98,70 @@ namespace QuizConfigurator.ViewModels
         private int _score;
 
         private Question? _currentQuestion;
+
         public Question? CurrentQuestion
         {
             get => _currentQuestion;
-            set { _currentQuestion = value; RaisePropertyChanged(); }
+            set
+            {
+                _currentQuestion = value;
+                RaisePropertyChanged();
+            }
         }
 
         private string[] _currentAnswers = new string[4];
+
         public string[] CurrentAnswers
         {
             get => _currentAnswers;
-            set { _currentAnswers = value; RaisePropertyChanged(); }
+            set
+            {
+                _currentAnswers = value;
+                RaisePropertyChanged();
+            }
         }
 
         private string _progressText = string.Empty;
+
         public string ProgressText
         {
             get => _progressText;
-            set { _progressText = value; RaisePropertyChanged(); }
+            set
+            {
+                _progressText = value;
+                RaisePropertyChanged();
+            }
         }
+
         private bool _hasAnswered;
 
         private string _feedbackText = string.Empty;
+
         public string FeedbackText
         {
             get => _feedbackText;
-            set { _feedbackText = value; RaisePropertyChanged(); }
+            set
+            {
+                _feedbackText = value;
+                RaisePropertyChanged();
+            }
         }
+
         private readonly DispatcherTimer _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
 
         private int _timeLeft;
+
         public int TimeLeft
         {
             get => _timeLeft;
-            set { _timeLeft = value; RaisePropertyChanged(); }
+            set
+            {
+                _timeLeft = value;
+                RaisePropertyChanged();
+            }
 
         }
+
         private void OpenPackOptions(object? parameter)
         {
             var dialog = new PackOptionsDialog
@@ -220,12 +252,14 @@ namespace QuizConfigurator.ViewModels
                 FeedbackText = $"Du fick {_score}  av {_playQuestions.Count} rätt";
             }
         }
+
         private void Timer_Tick(object? sender, EventArgs e)
         {
             TimeLeft--;
             if (TimeLeft <= 0)
                 Answer(null);
         }
+
         private void Exit(object? parameter)
         {
             Application.Current.MainWindow.Close();
@@ -236,27 +270,49 @@ namespace QuizConfigurator.ViewModels
             _timer.Stop();
             IsPlaying = false;
         }
-        private static readonly string SaveFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "QuizConfigurator");
+
+        private static readonly string SaveFolder =
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "QuizConfigurator");
+
         private static readonly string SavePath = Path.Combine(SaveFolder, "packs.json");
-        
+
         public async Task SavePacksAsync()
         {
-            Directory.CreateDirectory(SaveFolder);
-            var json = JsonSerializer.Serialize(Packs, new JsonSerializerOptions {WriteIndented = true});
-            await File.WriteAllTextAsync(SavePath, json);
+            try
+            {
+                Directory.CreateDirectory(SaveFolder);
+                var json = JsonSerializer.Serialize(Packs, new JsonSerializerOptions { WriteIndented = true });
+                await File.WriteAllTextAsync(SavePath, json);
+            }
+
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                MessageBox.Show($"kunde inte spara frågepaket:\n{ex.Message}", "Save error");
+            }
         }
+
         public async Task LoadPacksAsync()
-        {
+        {    
             if (!File.Exists(SavePath))
                 return;
-            var json = await File.ReadAllTextAsync(SavePath);
-            var packs = JsonSerializer.Deserialize<List<QuestionPack>>(json);
-            if (packs is null || packs.Count == 0) 
-                return;
-            Packs.Clear();
-            foreach (var pack in packs)
-                Packs.Add(pack);
-            ActivePack = Packs[0];
+            
+            try
+            {
+                var json = await File.ReadAllTextAsync(SavePath);
+                var packs = JsonSerializer.Deserialize<List<QuestionPack>>(json);
+                if (packs is null || packs.Count == 0)
+                    return;
+                Packs.Clear();
+                foreach (var pack in packs)
+                    Packs.Add(pack);
+                ActivePack = Packs[0];
+            }
+            catch (Exception ex) when (ex is JsonException || ex is IOException)
+            {
+                MessageBox.Show($"Kunde inte läsa sparade frågepaket:\n{ex.Message}", "Load error");
+            }
+
+            
         }
 
     
