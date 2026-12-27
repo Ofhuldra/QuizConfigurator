@@ -1,7 +1,11 @@
 ﻿using QuizConfigurator.Models;
 using System;
 using System.Collections.ObjectModel;
+using System.IO;
+using System.IO.Packaging;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Threading;
 namespace QuizConfigurator.ViewModels
@@ -9,7 +13,7 @@ namespace QuizConfigurator.ViewModels
     public class MainWindowViewModel : ViewModelBase
     {
         private QuestionPack _activePack = new QuestionPack { Name = "Mitt första paket" };
-        
+
         public QuestionPack ActivePack
         {
             get => _activePack;
@@ -22,7 +26,7 @@ namespace QuizConfigurator.ViewModels
 
         public Difficulty[] Difficulties { get; } = Enum.GetValues<Difficulty>();
         public ObservableCollection<QuestionPack> Packs { get; } = new ObservableCollection<QuestionPack>();
-        
+
         public QuestionPack? NewPack { get; set; }
         private Question? _selectedQuestion;
         public Question? SelectedQuestion
@@ -30,7 +34,7 @@ namespace QuizConfigurator.ViewModels
             get => _selectedQuestion;
             set
             {
-                _selectedQuestion= value;
+                _selectedQuestion = value;
                 RaisePropertyChanged();
             }
         }
@@ -91,8 +95,8 @@ namespace QuizConfigurator.ViewModels
         private Question? _currentQuestion;
         public Question? CurrentQuestion
         {
-                get => _currentQuestion;
-                set { _currentQuestion= value; RaisePropertyChanged(); }
+            get => _currentQuestion;
+            set { _currentQuestion = value; RaisePropertyChanged(); }
         }
 
         private string[] _currentAnswers = new string[4];
@@ -148,7 +152,7 @@ namespace QuizConfigurator.ViewModels
 
         private void DeletePack(object? parameter)
         {
-            if (Packs.Count <=1)
+            if (Packs.Count <= 1)
                 return;
             Packs.Remove(ActivePack);
             ActivePack = Packs[0];
@@ -192,7 +196,7 @@ namespace QuizConfigurator.ViewModels
             }
             else
             {
-                FeedbackText = $"Tyvärr är detta Fel! Rätt svar är: {CurrentQuestion.CorrectAnswer}"; 
+                FeedbackText = $"Tyvärr är detta Fel! Rätt svar är: {CurrentQuestion.CorrectAnswer}";
             }
 
             await Task.Delay(3500);
@@ -200,14 +204,14 @@ namespace QuizConfigurator.ViewModels
             NextQuestion();
         }
 
-        private void NextQuestion() 
+        private void NextQuestion()
         {
             _currentIndex++;
-            if (_currentIndex <_playQuestions.Count)
+            if (_currentIndex < _playQuestions.Count)
             {
                 ShowQuestion();
             }
-            else 
+            else
             {
                 CurrentQuestion = null;
                 CurrentAnswers = new string[4];
@@ -215,7 +219,7 @@ namespace QuizConfigurator.ViewModels
                 FeedbackText = $"Du fick {_score}  av {_playQuestions.Count} rätt";
             }
         }
-        private void Timer_Tick(object? sender,EventArgs e)
+        private void Timer_Tick(object? sender, EventArgs e)
         {
             TimeLeft--;
             if (TimeLeft <= 0)
@@ -227,5 +231,29 @@ namespace QuizConfigurator.ViewModels
             _timer.Stop();
             IsPlaying = false;
         }
+        private static readonly string SaveFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "QuizConfigurator");
+        private static readonly string SavePath = Path.Combine(SaveFolder, "packs.json");
+        
+        public async Task SavePacksAsync()
+        {
+            Directory.CreateDirectory(SaveFolder);
+            var json = JsonSerializer.Serialize(Packs, new JsonSerializerOptions {WriteIndented = true});
+            await File.WriteAllTextAsync(SavePath, json);
+        }
+        public async Task LoadPacksAsync()
+        {
+            if (!File.Exists(SavePath))
+                return;
+            var json = await File.ReadAllTextAsync(SavePath);
+            var packs = JsonSerializer.Deserialize<List<QuestionPack>>(json);
+            if (packs is null || packs.Count == 0) 
+                return;
+            Packs.Clear();
+            foreach (var pack in packs)
+                Packs.Add(pack);
+            ActivePack = Packs[0];
+        }
+
+    
     }
 }
