@@ -2,12 +2,11 @@
 using System;
 using System.Collections.ObjectModel;
 using System.IO;
-using System.IO.Packaging;
-using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Threading;
+
 namespace QuizConfigurator.ViewModels
 {
     public class MainWindowViewModel : ViewModelBase
@@ -46,6 +45,7 @@ namespace QuizConfigurator.ViewModels
         public RelayCommand ShowPlayerCommand { get; }
         public RelayCommand ShowEditorCommand { get; }
         public RelayCommand AnswerCommand { get; }
+        public RelayCommand ExitCommand { get; }
 
         public MainWindowViewModel()
         {
@@ -59,6 +59,7 @@ namespace QuizConfigurator.ViewModels
             AnswerCommand = new RelayCommand(Answer);
             ShowEditorCommand = new RelayCommand(ShowEditor);
             _timer.Tick += Timer_Tick;
+            ExitCommand = new RelayCommand(Exit);
         }
 
         private void AddQuestion(object? parameter)
@@ -224,6 +225,10 @@ namespace QuizConfigurator.ViewModels
             TimeLeft--;
             if (TimeLeft <= 0)
                 Answer(null);
+        }
+        private void Exit(object? parameter)
+        {
+            Application.Current.MainWindow.Close();
         }
 
         private void ShowEditor(object? parameter)
