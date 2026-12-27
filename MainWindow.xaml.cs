@@ -9,6 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using QuizConfigurator.ViewModels;
+using System.ComponentModel;
 
 
 namespace QuizConfigurator
@@ -16,12 +17,33 @@ namespace QuizConfigurator
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
+
     public partial class MainWindow : Window
     {
-        public MainWindow ()
+        
+        private readonly MainWindowViewModel _viewModel = new MainWindowViewModel();
+        private bool _isSaved;
+        public MainWindow()
         {
             InitializeComponent();
-            DataContext = new MainWindowViewModel();
-    }
+            DataContext = _viewModel;
+            Loaded += MainWindow_Loaded;
+            Closing += MainWindow_Closing;
+        }
+
+        private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            await _viewModel.LoadPacksAsync();
+        }
+
+        private async void MainWindow_Closing(object? sender, CancelEventArgs e)
+        {
+            if (_isSaved)
+                return;
+            e.Cancel = true;
+            await _viewModel.SavePacksAsync();
+            _isSaved = true;
+            Close();
+        }
     }
 }
