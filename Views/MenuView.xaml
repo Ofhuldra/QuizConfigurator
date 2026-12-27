@@ -8,18 +8,18 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <Menu>
         <MenuItem Header="_File">
-            <MenuItem Header="_New Question Pack" Command="{Binding NewPackCommand}" InputGestureText="Ctrl+N"/>
-            <MenuItem Header="_Delete Question Pack" Command="{Binding DeletePackCommand}" />
+            <MenuItem Header="_New Question Pack" Command="{Binding NewPackCommand}" InputGestureText="Ctrl+N" />
+            <MenuItem Header="_Delete Question Pack" Command="{Binding DeletePackCommand}" InputGestureText="Ctrl+D"/>
             <MenuItem Header="E_xit" Command="{Binding ExitCommand}" InputGestureText="Alt+F4"/>
         </MenuItem>
         <MenuItem Header="_Edit">
-            <MenuItem Header="_Add Question" Command="{Binding AddQuestionCommand}" />
-            <MenuItem Header="_Remove Question" Command="{Binding RemoveQuestionCommand}" />
+            <MenuItem Header="_Add Question" Command="{Binding AddQuestionCommand}" InputGestureText="Ctrl+Q"/>
+            <MenuItem Header="_Remove Question" Command="{Binding RemoveQuestionCommand}" InputGestureText="Ctrl+R"/>
             <MenuItem Header="Pack _Options" Command="{Binding OpenPackOptionsCommand}" InputGestureText="Ctrl+O"/>
         </MenuItem>
         <MenuItem Header="_View">
-            <MenuItem Header="_Play" Command="{Binding ShowPlayerCommand}" />
-            <MenuItem Header="_Edit" Command="{Binding ShowEditorCommand}" />
+            <MenuItem Header="_Play" Command="{Binding ShowPlayerCommand}" InputGestureText="Ctrl+P"/>
+            <MenuItem Header="_Edit" Command="{Binding ShowEditorCommand}" InputGestureText="Ctrl+E"/>
         </MenuItem>
     </Menu>
 </UserControl>
