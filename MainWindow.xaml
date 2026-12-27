@@ -10,6 +10,11 @@
     <Window.InputBindings>
         <KeyBinding Key="O" Modifiers="Ctrl" Command="{Binding OpenPackOptionsCommand}" />
         <KeyBinding Key="N" Modifiers="Ctrl" Command="{Binding NewPackCommand}" />
+        <KeyBinding Key="D" Modifiers="Ctrl" Command="{Binding DeletePackCommand}" />
+        <KeyBinding Key="Q" Modifiers="Ctrl" Command="{Binding AddQuestionCommand}" />
+        <KeyBinding Key="R" Modifiers="Ctrl" Command="{Binding RemoveQuestionCommand}" />
+        <KeyBinding Key="P" Modifiers="Ctrl" Command="{Binding ShowPlayerCommand}" />
+        <KeyBinding Key="E" Modifiers="Ctrl" Command="{Binding ShowEditorCommand}" />
     </Window.InputBindings>
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />

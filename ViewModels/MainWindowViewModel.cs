@@ -53,12 +53,12 @@ namespace QuizConfigurator.ViewModels
         public MainWindowViewModel()
         {
             Packs.Add(ActivePack);
-            AddQuestionCommand = new RelayCommand(AddQuestion);
-            RemoveQuestionCommand = new RelayCommand(RemoveQuestion);
-            OpenPackOptionsCommand = new RelayCommand(OpenPackOptions);
-            NewPackCommand = new RelayCommand(CreateNewPack);
-            DeletePackCommand = new RelayCommand(DeletePack);
-            ShowPlayerCommand = new RelayCommand(ShowPlayer);
+            AddQuestionCommand = new RelayCommand(AddQuestion, p => IsEditing);
+            RemoveQuestionCommand = new RelayCommand(RemoveQuestion, p => IsEditing);
+            OpenPackOptionsCommand = new RelayCommand(OpenPackOptions, p => IsEditing);
+            NewPackCommand = new RelayCommand(CreateNewPack, p => IsEditing);
+            DeletePackCommand = new RelayCommand(DeletePack, p => IsEditing);
+            ShowPlayerCommand = new RelayCommand(ShowPlayer, p => IsEditing);
             AnswerCommand = new RelayCommand(Answer);
             ShowEditorCommand = new RelayCommand(ShowEditor);
             _timer.Tick += Timer_Tick;
@@ -191,6 +191,7 @@ namespace QuizConfigurator.ViewModels
             ActivePack = Packs[0];
         }
 
+        private int _round;
         private void ShowPlayer(object? parameter)
         {
             if (ActivePack.Questions.Count == 0)
@@ -198,6 +199,8 @@ namespace QuizConfigurator.ViewModels
             _playQuestions = ActivePack.Questions.OrderBy(a => Random.Shared.Next()).ToList();
             _currentIndex = 0;
             _score = 0;
+            _round++;
+            FeedbackText = string.Empty;
             ShowQuestion();
             IsPlaying = true;
         }
@@ -231,8 +234,11 @@ namespace QuizConfigurator.ViewModels
             {
                 FeedbackText = $"Tyvärr är detta Fel! Rätt svar är: {CurrentQuestion.CorrectAnswer}";
             }
-
+            
+            var round = _round;
             await Task.Delay(3500);
+            if (round != _round || !IsPlaying)
+                return;
             FeedbackText = string.Empty;
             NextQuestion();
         }
